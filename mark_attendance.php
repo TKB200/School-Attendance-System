@@ -7,8 +7,8 @@ $message = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $attendance_data = $_POST['attendance'];
     $date = $_POST['date'];
-
     try {
+        
         $pdo->beginTransaction();
         foreach ($attendance_data as $student_id => $status) {
             $stmt = $pdo->prepare("INSERT INTO attendance (student_id, date, status) 
@@ -35,6 +35,7 @@ $stmt->execute([$date]);
 $students = $stmt->fetchAll();
 
 include 'includes/header.php';
+
 ?>
 
 <div class="animate-fade">
@@ -108,3 +109,4 @@ function changeDate(date) {
 </script>
 
 <?php include 'includes/footer.php'; ?>
+
