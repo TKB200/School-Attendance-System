@@ -11,9 +11,10 @@ CREATE TABLE IF NOT EXISTS students (
 
 CREATE TABLE IF NOT EXISTS attendance (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    student_id INT NOT NULL,
+    studentAd_id INT NOT NULL,
     date DATE NOT NULL,
     status ENUM('Present', 'Absent') NOT NULL,
-    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
-    UNIQUE KEY (student_id, date)
+    FOREIGN KEY (studentAd_id) REFERENCES students(id) ON DELETE CASCADE,
+    UNIQUE KEY (studentAd_id, date)
 );
+
